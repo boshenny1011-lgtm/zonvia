@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -30,6 +30,8 @@ import { AccountLoginPage } from './pages/account/AccountLoginPage';
 import { AccountRegisterPage } from './pages/account/AccountRegisterPage';
 import { AccountPage } from './pages/account/AccountPage';
 import { ContactQuotePage } from './pages/ContactQuotePage';
+import { DatasheetsPage } from './pages/DatasheetsPage';
+import { SolarStorageAdvisor2027Page } from './pages/SolarStorageAdvisor2027Page';
 
 function App() {
   return (
@@ -67,6 +69,10 @@ function App() {
                 <Route path="/battery-storage/setup-finder" element={<BatterySetupFinderPage />} />
                 <Route path="/mounting-accessories" element={<MountingAccessoriesPage />} />
                 <Route path="/contact" element={<ContactQuotePage />} />
+                <Route path="/datasheets" element={<DatasheetsPage />} />
+                <Route path="/solar-storage-advisor-2027" element={<SolarStorageAdvisor2027Page />} />
+                <Route path="/home-battery-storage" element={<Navigate to="/battery-storage" replace />} />
+                <Route path="/solar-kits" element={<Navigate to="/solar-sets" replace />} />
                 </Routes>
               </main>
               <Footer />

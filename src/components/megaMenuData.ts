@@ -120,11 +120,18 @@ export const navItems: NavItem[] = [
     sections: [
       {
         links: [
-          { label: 'CBE2000 Pro', to: '/downloads/cbe-2000-pro.pdf', download: true },
-          { label: 'CBE Expansion Battery', to: '/downloads/cbe-expansion-battery.pdf', download: true },
+          { label: 'CONOW Lyra 2500 AC', to: '/datasheets#lyra-2500-ac' },
+          { label: 'OneHo EQ Microinverter 1T1', to: '/datasheets#oneho-eq-microinverter-1t1' },
+          { label: 'CBE 2000 Pro', to: '/datasheets#cbe-2000-pro' },
+          { label: 'CBE Expansion Battery', to: '/datasheets#cbe-expansion-battery' },
         ],
       },
     ],
+  },
+  {
+    type: 'direct',
+    label: '2027 Solar Storage Upgrade Advisor',
+    to: '/solar-storage-advisor-2027',
   },
   {
     type: 'direct',
@@ -133,7 +140,7 @@ export const navItems: NavItem[] = [
   },
   {
     type: 'direct',
-    label: 'Mounting & Accessories',
+    label: 'Accessories',
     to: '/mounting-accessories',
   },
 ];

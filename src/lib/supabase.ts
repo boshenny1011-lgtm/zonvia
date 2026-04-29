@@ -42,7 +42,7 @@ export type Product = {
   in_stock: boolean;
   featured: boolean;
   highlights: string[] | null;
-  specs: Record<string, any> | null;
+  specs: Record<string, unknown> | null;
   sku: string | null;
   rating: number | null;
   review_count: number | null;

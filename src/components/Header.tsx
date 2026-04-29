@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { ShoppingCart, Menu, X, Search, User, Headphones, Star, ChevronDown, ChevronRight, FileText } from 'lucide-react';
+import { ShoppingCart, Menu, X, Search, User, Headphones, ChevronDown, ChevronRight, FileText } from 'lucide-react';
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { useI18n, type Locale } from '../lib/i18n';
 import { navItems } from './megaMenuData';
@@ -58,24 +58,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="bg-[#3a3a3a] text-white text-xs font-medium">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-2.5 min-h-[2.25rem]">
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star
-                  key={i}
-                  className={`w-3.5 h-3.5 ${i <= 4 ? 'fill-yellow-400 text-yellow-400' : 'fill-yellow-400/70 text-yellow-400/70'}`}
-                />
-              ))}
-              <span className="ml-1.5 font-bold">4,66</span>
-            </div>
-            <span className="hidden sm:block font-medium">{t('header.returns')}</span>
-            <span className="hidden md:block font-medium">{t('header.discount')}</span>
-          </div>
-        </div>
-      </div>
-
       <div className="border-b border-gray-100 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center gap-6 py-3 min-h-[2.75rem]">
@@ -262,15 +244,15 @@ export function Header() {
       </div>
 
       <nav className="hidden md:block bg-[#fafafa] border-b border-gray-100 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-nowrap items-center overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {navItems.map((item) => {
               if (item.type === 'direct') {
                 return (
                   <Link
                     key={item.label}
                     to={item.to}
-                    className="px-5 py-3.5 lg:px-6 flex items-center text-[13px] font-semibold tracking-wide text-gray-700 hover:text-gray-900 hover:bg-white/90 transition-colors whitespace-nowrap"
+                    className="px-3 py-3 lg:px-4 flex items-center text-[12.5px] font-semibold tracking-wide text-gray-700 hover:text-gray-900 hover:bg-white/90 transition-colors whitespace-nowrap"
                   >
                     {item.label}
                   </Link>
@@ -286,7 +268,7 @@ export function Header() {
                   onMouseLeave={handleMenuLeave}
                 >
                   <button
-                    className={`px-5 py-3.5 lg:px-6 flex items-center gap-2 text-[13px] font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                    className={`px-3 py-3 lg:px-4 flex items-center gap-2 text-[12.5px] font-semibold tracking-wide transition-colors whitespace-nowrap ${
                       activeMenu === item.label
                         ? 'text-[#2d6b24] bg-white shadow-[inset_0_-2px_0_0_#3d8a28]'
                         : 'text-gray-700 hover:text-gray-900 hover:bg-white/70'

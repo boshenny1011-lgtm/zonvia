@@ -805,6 +805,7 @@ function TechnicalDeepDive({ product }: { product: Product }) {
   const datasheetHighlights = product.datasheet_highlights;
 
   if (!technicalData && !modelsInfo && !datasheetHighlights) return null;
+  const datasheetPdfHref = '/downloads/lyra-2500-ac.pdf';
 
   return (
     <section className="py-20 md:py-28 border-t border-gray-100">
@@ -871,6 +872,19 @@ function TechnicalDeepDive({ product }: { product: Product }) {
                 </div>
               </div>
             )}
+
+            <div>
+              <p className="text-[11px] text-gray-400 uppercase tracking-[0.15em] font-medium mb-6">
+                Datasheet PDF
+              </p>
+              <a
+                href={datasheetPdfHref}
+                download
+                className="inline-flex items-center justify-center w-full rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-800 transition-colors"
+              >
+                Download Lyra 2500 AC datasheet (PDF)
+              </a>
+            </div>
           </div>
         </div>
       </div>

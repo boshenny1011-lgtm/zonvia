@@ -19,15 +19,16 @@ export function CheckoutResultPage() {
       setLoading(false);
       return undefined;
     }
+    const safeOrderId = orderId;
 
     async function fetchStatus() {
       try {
-        const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}`);
+        const response = await fetch(`/api/orders/${encodeURIComponent(safeOrderId)}`);
         const data = await response.json();
         if (!response.ok) throw new Error(data?.error || 'Failed to load order state.');
         if (stopped) return;
         setOrderStatus(data.status || null);
-        setOrderRef(data.reference || orderId);
+        setOrderRef(data.reference || safeOrderId);
         if (data.status === 'pending') {
           timer = window.setTimeout(fetchStatus, 2000);
         }

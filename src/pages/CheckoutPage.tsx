@@ -150,8 +150,7 @@ export function CheckoutPage() {
   const vat = useMemo(() => subtotal * 0.19, [subtotal]);
   const total = subtotal + shipping;
   const stripePk = stripePublishableKey;
-
-  if (items.length === 0) return <Navigate to="/cart" replace />;
+  const isCartEmpty = items.length === 0;
 
   const hasShipping = email.includes('@') && name.trim().length > 1 && address.trim() && city.trim() && zip.trim();
   const hasBilling = billingSameAsShipping
@@ -219,6 +218,7 @@ export function CheckoutPage() {
     let cancelled = false;
 
     async function createIntent() {
+      if (isCartEmpty) return;
       if (method !== 'card') return;
       if (!formReady) return;
       if (clientSecret && orderId) return;
@@ -267,6 +267,7 @@ export function CheckoutPage() {
     clientSecret,
     checkoutPayload,
     formReady,
+    isCartEmpty,
     method,
     orderId,
     stripePk,
@@ -276,6 +277,10 @@ export function CheckoutPage() {
     e.preventDefault();
     if (!formReady) {
       navigate('/checkout/result?status=failed');
+      return;
+    }
+    if (isCartEmpty) {
+      navigate('/cart');
       return;
     }
     if (method === 'card') return;
@@ -292,6 +297,8 @@ export function CheckoutPage() {
       navigate('/checkout/result?status=failed');
     }
   }
+
+  if (isCartEmpty) return <Navigate to="/cart" replace />;
 
   return (
     <div className="min-h-screen bg-[#f7f8f6] py-10">
